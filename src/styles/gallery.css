@@ -114,27 +114,3 @@
   margin-top: clamp(32px, 4vw, 48px);
 }
 
-/* ── Mobile scroll hint dots ── */
-.gallery-scroll-hint { display: none; }
-
-@media (max-width: 1024px) {
-  .gallery-scroll-hint {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 6px;
-    margin-top: 14px;
-  }
-  .gallery-scroll-hint span {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: rgba(93, 127, 219, 0.25);
-    transition: background 0.3s ease;
-  }
-  .gallery-scroll-hint span.active {
-    width: 18px;
-    border-radius: 3px;
-    background: var(--blue-vivid);
-  }
-}

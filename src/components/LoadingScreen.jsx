@@ -47,7 +47,7 @@ export default function LoadingScreen({ onDone }) {
           {/* Logo inside ring */}
           <div className="ls-logo-wrap">
             <img
-              src="/assets/images/hero/logo-sig.png"
+              src={`${import.meta.env.BASE_URL}assets/images/hero/logo-sig.png`}
               alt=""
               className="ls-logo"
               onError={(e) => { e.target.style.display = 'none'; }}

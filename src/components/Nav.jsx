@@ -45,7 +45,7 @@ export default function Nav() {
       <nav className={`nav${scrolled ? ' scrolled' : ''}`} id="nav" aria-label="Main navigation">
         <div className="nav-inner">
           <Link to="/" className="nav-logo">
-            <img className="nav-logo-sig" src="/assets/images/hero/logo-sig.png" alt="Dr. K. V. Anbazhagan" onError={(e) => imgFail(e.target)} />
+            <img className="nav-logo-sig" src={`${import.meta.env.BASE_URL}assets/images/hero/logo-sig.png`} alt="Dr. K. V. Anbazhagan" onError={(e) => imgFail(e.target)} />
             <span className="nav-logo-text">Dr. K. V. Anbazhagan</span>
           </Link>
           <ul className="nav-links" role="list">
@@ -62,16 +62,16 @@ export default function Nav() {
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen(true)}
           >
-            <img src="/assets/icons/Menu.svg" alt="" width="24" height="24" aria-hidden="true" onError={(e) => { e.target.style.opacity = '0'; }} />
+            <img src={`${import.meta.env.BASE_URL}assets/icons/Menu.svg`} alt="" width="24" height="24" aria-hidden="true" onError={(e) => { e.target.style.opacity = '0'; }} />
           </button>
         </div>
       </nav>
 
       <div className={`nav-mobile-menu${menuOpen ? ' open' : ''}`} id="navMobileMenu" aria-hidden={!menuOpen}>
         <div className="nav-mobile-header">
-          <img className="nav-logo-sig" src="/assets/images/hero/logo-sig.png" alt="Dr. K. V. Anbazhagan" onError={(e) => imgFail(e.target)} />
+          <img className="nav-logo-sig" src={`${import.meta.env.BASE_URL}assets/images/hero/logo-sig.png`} alt="Dr. K. V. Anbazhagan" onError={(e) => imgFail(e.target)} />
           <button className="nav-mobile-close" id="navMobileClose" aria-label="Close menu" onClick={() => setMenuOpen(false)}>
-            <img src="/assets/icons/Close.svg" alt="" width="24" height="24" aria-hidden="true" onError={(e) => { e.target.style.opacity = '0'; }} />
+            <img src={`${import.meta.env.BASE_URL}assets/icons/Close.svg`} alt="" width="24" height="24" aria-hidden="true" onError={(e) => { e.target.style.opacity = '0'; }} />
           </button>
         </div>
         <div className="nav-mobile-links">

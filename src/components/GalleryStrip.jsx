@@ -7,6 +7,16 @@ function imgFail(img) {
   img.remove();
 }
 
+function imgRetry(img) {
+  const retries = parseInt(img.dataset.retries || '0');
+  if (retries < 3) {
+    img.dataset.retries = retries + 1;
+    setTimeout(() => { const s = img.src; img.src = ''; img.src = s; }, 2000);
+  } else {
+    imgFail(img);
+  }
+}
+
 const ROW1 = [
   'IMG-20190704-WA0011.jpg','IMG-20231001-WA0025.jpg','IMG_20210815_121926.jpg',
   'KZMF2615.JPG','IMG_20200331_132601_Burst01.jpg','IMG_20211107_144724.jpg',
@@ -82,12 +92,12 @@ export default function GalleryStrip() {
       <div className={`gs-row-inner ${cls}`} ref={ref}>
         {images.map((img) => (
           <div className="gs-item" key={img}>
-            <img src={`/assets/images/gallery/${img}`} alt="" onError={(e) => imgFail(e.target)} />
+            <img src={`${import.meta.env.BASE_URL}assets/images/gallery/${img}`} alt="" onError={(e) => imgRetry(e.target)} />
           </div>
         ))}
         {images.map((img) => (
           <div className="gs-item" key={`dup-${img}`} aria-hidden="true">
-            <img src={`/assets/images/gallery/${img}`} alt="" onError={(e) => imgFail(e.target)} />
+            <img src={`${import.meta.env.BASE_URL}assets/images/gallery/${img}`} alt="" onError={(e) => imgRetry(e.target)} />
           </div>
         ))}
       </div>
@@ -109,9 +119,7 @@ export default function GalleryStrip() {
         {renderRow(ROW3, 'gs-row-inner--fwd gs-row-inner--slow', row3Ref)}
       </div>
 
-      <div className="gallery-scroll-hint" aria-hidden="true">
-        <span></span><span></span><span className="active"></span><span></span><span></span>
-      </div>
+
       <div className="section-cta">
         <Link to="/gallery" className="nav-cta">View All Photos</Link>
       </div>

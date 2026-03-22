@@ -232,6 +232,7 @@
   justify-content: center;
   cursor: pointer;
   transition: background 0.2s ease;
+  z-index: 301;
 }
 
 .gp-lightbox-prev { left: 16px; }

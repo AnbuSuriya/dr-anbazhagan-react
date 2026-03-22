@@ -1,23 +1,28 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 
+const BASE = import.meta.env.BASE_URL;
 const FRAMES = [
-  '/assets/images/Footer/Photo-1.jpg',
-  '/assets/images/Footer/Photo-2.jpg',
-  '/assets/images/Footer/Photo-3.jpg',
-  '/assets/images/Footer/Photo-4.jpg',
-  '/assets/images/Footer/Photo-5.jpg',
-  '/assets/images/Footer/Photo-6.jpg',
-  '/assets/images/Footer/Photo-7.jpg',
-  '/assets/images/Footer/Photo-8.jpg',
-  '/assets/images/Footer/Photo-9.jpg',
-  '/assets/images/Footer/Photo-10.png',
+  `${BASE}assets/images/Footer/Photo-1.jpg`,
+  `${BASE}assets/images/Footer/Photo-2.jpg`,
+  `${BASE}assets/images/Footer/Photo-3.jpg`,
+  `${BASE}assets/images/Footer/Photo-4.jpg`,
+  `${BASE}assets/images/Footer/Photo-5.jpg`,
+  `${BASE}assets/images/Footer/Photo-6.jpg`,
+  `${BASE}assets/images/Footer/Photo-7.jpg`,
+  `${BASE}assets/images/Footer/Photo-8.jpg`,
+  `${BASE}assets/images/Footer/Photo-9.jpg`,
+  `${BASE}assets/images/Footer/Photo-10.png`,
 ];
 
 export default function Footer() {
   const [currentFrame, setCurrentFrame] = useState(0);
   const seqRef = useRef(null);
   const timerRef = useRef(null);
+
+  // ── Paste your Google Apps Script Web App URL here ──────────
+  const GAS_URL = 'PASTE_YOUR_GAS_WEB_APP_URL_HERE';
+  // ────────────────────────────────────────────────────────────
 
   const [formState, setFormState] = useState({ name: '', location: '', phone: '', email: '', known: '', message: '' });
   const [fileLabel, setFileLabel] = useState('Choose files');
@@ -65,20 +70,66 @@ export default function Footer() {
     else { setFileLabel(`${n} files selected`); setFileHint(Array.from(e.target.files).map((f) => f.name).join(', ')); }
   }
 
+  function fileToBase64(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload  = () => resolve(reader.result.split(',')[1]);
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
   async function handleSubmit(e) {
     e.preventDefault();
     if (!formRef.current.checkValidity()) { formRef.current.reportValidity(); return; }
     setSubmitting(true);
+
     try {
-      const res = await fetch('/', { method: 'POST', body: new FormData(formRef.current) });
-      if (res.ok) {
-        setSubmitMsg('Thank you — your message has been received!');
-        setSubmitOk(true);
-      } else { throw new Error(); }
+      const fd          = new FormData(formRef.current);
+      const filesInput  = formRef.current.querySelector('input[type="file"]');
+      const files       = [];
+
+      if (filesInput && filesInput.files.length > 0) {
+        for (const file of filesInput.files) {
+          if (file.size > 15 * 1024 * 1024) {
+            setSubmitMsg(`"${file.name}" is over 15 MB. Please choose a smaller file.`);
+            setSubmitOk(false);
+            setShowMsg(true);
+            setSubmitting(false);
+            setTimeout(() => setShowMsg(false), 6000);
+            return;
+          }
+          const base64 = await fileToBase64(file);
+          files.push({ name: file.name, type: file.type, data: base64 });
+        }
+      }
+
+      const payload = {
+        name:        fd.get('name')        || '',
+        location:    fd.get('location')    || '',
+        phone:       fd.get('phone')       || '',
+        email:       fd.get('email')       || '',
+        known_since: fd.get('known_since') || '',
+        message:     fd.get('message')     || '',
+        files,
+      };
+
+      // Send to Google Apps Script — no-cors avoids preflight issues
+      await fetch(GAS_URL, {
+        method:  'POST',
+        mode:    'no-cors',
+        headers: { 'Content-Type': 'text/plain' },
+        body:    JSON.stringify(payload),
+      });
+
+      // With no-cors the response is opaque; assume success after send
+      setSubmitMsg('Thank you — your message has been received!');
+      setSubmitOk(true);
     } catch {
       setSubmitMsg('Could not send. Check your connection and try again.');
       setSubmitOk(false);
     }
+
     setShowMsg(true);
     setSubmitting(false);
     formRef.current.reset();
@@ -111,16 +162,10 @@ export default function Footer() {
           <form
             className="wtu-form fade-in"
             id="wtuForm"
-            name="write-to-us"
-            data-netlify="true"
-            data-netlify-honeypot="bot-field"
             noValidate
             ref={formRef}
             onSubmit={handleSubmit}
           >
-            <input type="hidden" name="form-name" value="write-to-us" />
-            <input type="hidden" name="subject" value="New message — Dr. KVA Tribute Site" />
-            <p className="u-hidden"><label>Don't fill this out: <input name="bot-field" /></label></p>
             <div className="wtu-row">
               <div className="wtu-field">
                 <label htmlFor="wtuName">Your Name <span className="wtu-req">*</span></label>
@@ -192,7 +237,7 @@ export default function Footer() {
             <div className="footer-credit-de">
               <span>Powered by</span>
               <a href="https://dawnember.in/" target="_blank" rel="noopener" aria-label="DawnEmber">
-                <img src="/assets/images/Footer/dawnember-icon.svg" alt="DawnEmber" onError={(e) => { e.target.style.display = 'none'; }} />
+                <img src={`${BASE}assets/images/Footer/dawnember-icon.svg`} alt="DawnEmber" onError={(e) => { e.target.style.display = 'none'; }} />
               </a>
             </div>
           </div>

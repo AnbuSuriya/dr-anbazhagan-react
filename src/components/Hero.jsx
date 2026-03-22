@@ -33,19 +33,19 @@ export default function Hero() {
           </h1>
           <p className="hero-sub">A life of healing, love, and service</p>
           <div className="hero-badge">
-            <span className="badge-count">40+</span>
+            <span className="badge-count">45+</span>
             <span className="badge-label">years of practice</span>
           </div>
         </div>
 
         <div className="hero-avatars" aria-hidden="true">
-          <img className="hero-avatars-img" src="/assets/images/hero/hero-avatars.png" alt="" />
+          <img className="hero-avatars-img" src={`${import.meta.env.BASE_URL}assets/images/hero/hero-avatars.png`} alt="" />
           <p>A Journey Through the Years</p>
         </div>
 
         <div className="hero-image fade-in fade-in--delay">
           <img
-            src="/assets/images/hero/doctor.png"
+            src={`${import.meta.env.BASE_URL}assets/images/hero/doctor.png`}
             alt="Dr. K. V. Anbazhagan"
             onError={(e) => imgFail(e.target)}
           />

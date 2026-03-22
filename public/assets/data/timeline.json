@@ -35,7 +35,7 @@
       ],
       "img": [
         { "src": "assets/images/timeline/1961_1.jpg", "position": "bottom center" },
-        { "src": "assets/images/timeline/1961_2.jpg", "position": "top center" },
+        { "src": "assets/images/timeline/1961_2.jpg", "position": "50% 0%" },
         { "src": "assets/images/timeline/1961_4.jpg", "position": "top center" }
       ]
     },

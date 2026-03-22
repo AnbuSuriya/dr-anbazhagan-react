@@ -9,6 +9,16 @@ function imgFail(img) {
   img.remove();
 }
 
+function imgRetry(img) {
+  const retries = parseInt(img.dataset.retries || '0');
+  if (retries < 3) {
+    img.dataset.retries = retries + 1;
+    setTimeout(() => { const s = img.src; img.src = ''; img.src = s; }, 2000);
+  } else {
+    imgFail(img);
+  }
+}
+
 function buildPhotos(imgs, title) {
   if (!imgs || !imgs.length) return null;
   return imgs.map((item, i) => {
@@ -18,10 +28,10 @@ function buildPhotos(imgs, title) {
     return (
       <div key={key} className={`t-photo${i === 0 ? ' t-photo--large' : ''}`}>
         <img
-          src={`/${src}`}
+          src={`${import.meta.env.BASE_URL}${src}`}
           alt={title}
           style={position ? { objectPosition: position } : undefined}
-          onError={(e) => imgFail(e.target)}
+          onError={(e) => imgRetry(e.target)}
         />
       </div>
     );
@@ -70,7 +80,7 @@ export default function Timeline() {
   const currentRef = useRef(0);
 
   useEffect(() => {
-    fetch('/assets/data/timeline.json')
+    fetch(`${import.meta.env.BASE_URL}assets/data/timeline.json`)
       .then((r) => r.json())
       .then((data) => setSlides(data.timeline || []))
       .catch(console.error);

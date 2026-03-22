@@ -5,6 +5,16 @@ const ALL_IMAGES = GALLERY_ROWS.flat();
 const BATCH = 40;
 const TOTAL = ALL_IMAGES.length;
 
+function imgRetry(img, onFail) {
+  const retries = parseInt(img.dataset.retries || '0');
+  if (retries < 3) {
+    img.dataset.retries = retries + 1;
+    setTimeout(() => { const s = img.src; img.src = ''; img.src = s; }, 2000);
+  } else {
+    onFail();
+  }
+}
+
 // Deterministic skeleton heights — gives masonry the right feel before images load
 const HEIGHTS = [180, 240, 160, 220, 200, 260, 140, 190, 230, 170];
 function skeletonH(i) { return HEIGHTS[i % HEIGHTS.length]; }
@@ -60,7 +70,7 @@ export default function GalleryPageGrid() {
             onClick={() => openLightbox(i)}
           >
             <img
-              src={`/assets/images/gallery/${img}`}
+              src={`${import.meta.env.BASE_URL}assets/images/gallery/${img}`}
               alt=""
               loading="lazy"
               onLoad={(e) => {
@@ -68,7 +78,7 @@ export default function GalleryPageGrid() {
                 el.style.minHeight = '';   // let natural image height take over
                 el.classList.add('loaded');
               }}
-              onError={(e) => { e.target.parentElement.style.display = 'none'; }}
+              onError={(e) => imgRetry(e.target, () => { e.target.parentElement.style.display = 'none'; })}
             />
           </div>
         ))}

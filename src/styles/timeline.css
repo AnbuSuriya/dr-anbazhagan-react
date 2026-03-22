@@ -178,6 +178,10 @@
   transform: scale(1.05);
 }
 
+.t-photo img[src*="1961_2"] {
+  object-position: top center;
+}
+
 .t-photo--large {
   grid-row: span 2;
 }
