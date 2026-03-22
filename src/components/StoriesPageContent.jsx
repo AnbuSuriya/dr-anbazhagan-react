@@ -47,7 +47,7 @@ export default function StoriesPageContent() {
           data-tab="family"
           onClick={() => setActiveTab('family')}
         >
-          Family
+          Birthday Film
         </button>
       </div>
 
@@ -68,7 +68,7 @@ export default function StoriesPageContent() {
 
         {/* Filters */}
         <div className="sp-filters" role="group" aria-label="Filter by type">
-          {['all', 'text-only', 'audio', 'video'].map((f) => (
+          {['all', 'text-only', 'audio'].map((f) => (
             <button
               key={f}
               className={`sp-filter-btn${activeFilter === f ? ' active' : ''}`}
@@ -92,12 +92,17 @@ export default function StoriesPageContent() {
         )}
       </div>
 
-      {/* Family panel */}
+      {/* Birthday Film panel */}
       <div id="spPanelFamily" className={`sp-panel${activeTab !== 'family' ? ' sp-panel--hidden' : ''}`} role="tabpanel">
-        <div className="stories-grid" id="familyGrid">
-          {FAMILY_LIST.map((s, i) => (
-            <StoryCard key={s.id} story={s} index={i} onOpen={setOpenStory} />
-          ))}
+        <div className="birthday-film-wrap">
+          <div className="birthday-film-placeholder">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none" />
+            </svg>
+            <p>Birthday Wishes Film — Coming Soon</p>
+            <span>A 31-minute compilation of heartfelt wishes from family, friends &amp; patrons</span>
+          </div>
         </div>
       </div>
 

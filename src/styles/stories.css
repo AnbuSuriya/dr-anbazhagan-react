@@ -341,6 +341,39 @@
   margin: 0 auto;
 }
 
+.birthday-film-wrap {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: clamp(40px, 6vw, 80px) 0;
+}
+
+.birthday-film-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: clamp(48px, 8vw, 96px) 32px;
+  border: 2px dashed rgba(93, 127, 219, 0.3);
+  border-radius: var(--radius);
+  text-align: center;
+  color: var(--blue-vivid);
+}
+
+.birthday-film-placeholder p {
+  font-size: clamp(18px, 2vw, 22px);
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--text-dark);
+  margin: 0;
+}
+
+.birthday-film-placeholder span {
+  font-size: clamp(13px, 1.3vw, 15px);
+  color: var(--text-mid);
+  max-width: 400px;
+}
+
 .sp-filter-bar {
   max-width: 1200px;
   margin: 0 auto clamp(28px, 4vw, 44px);
@@ -349,7 +382,7 @@
   gap: 12px;
   flex-wrap: wrap;
 }
-.sp-search-wrap { position: relative; flex: 1; min-width: 160px; }
+.sp-search-wrap { position: relative; flex: 1; min-width: 160px; margin-bottom: clamp(16px, 2vw, 24px); }
 .sp-search {
   width: 100%;
   font-family: var(--font-body);
@@ -367,7 +400,7 @@
   border-color: var(--blue-vivid);
   box-shadow: 0 0 0 3px rgba(93, 127, 219, 0.12);
 }
-.sp-filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: clamp(20px, 3vw, 32px); }
+.sp-filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: clamp(28px, 4vw, 44px); }
 .sp-filter-btn {
   font-family: var(--font-body);
   font-size: 12px;
