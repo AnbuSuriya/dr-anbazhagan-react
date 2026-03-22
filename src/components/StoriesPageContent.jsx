@@ -1,11 +1,10 @@
 import { useState, useEffect, useRef } from 'react';
-import { STORIES_LIST, FAMILY_LIST } from '../data/storiesData';
+import { STORIES_LIST } from '../data/storiesData';
 import StoryCard from './StoryCard';
 import StoryModal from './StoryModal';
 
 export default function StoriesPageContent() {
   const [activeTab, setActiveTab] = useState('stories');
-  const [activeFilter, setActiveFilter] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [openStory, setOpenStory] = useState(null);
   const contentRef = useRef(null);
@@ -21,11 +20,9 @@ export default function StoriesPageContent() {
     return () => io.disconnect();
   }, [activeTab]);
 
-  const filteredStories = STORIES_LIST.filter((s) => {
-    const typeMatch = activeFilter === 'all' || s.type === activeFilter;
-    const textMatch = !searchQuery || (s.name + s.role + s.quote).toLowerCase().includes(searchQuery);
-    return typeMatch && textMatch;
-  });
+  const filteredStories = STORIES_LIST.filter((s) =>
+    !searchQuery || (s.name + s.role + s.quote).toLowerCase().includes(searchQuery)
+  );
 
   return (
     <div className="stories-page-content" ref={contentRef}>
@@ -66,19 +63,6 @@ export default function StoriesPageContent() {
           />
         </div>
 
-        {/* Filters */}
-        <div className="sp-filters" role="group" aria-label="Filter by type">
-          {['all', 'text-only', 'audio'].map((f) => (
-            <button
-              key={f}
-              className={`sp-filter-btn${activeFilter === f ? ' active' : ''}`}
-              data-filter={f}
-              onClick={() => setActiveFilter(f)}
-            >
-              {f === 'all' ? 'All' : f === 'text-only' ? 'Written' : f.charAt(0).toUpperCase() + f.slice(1)}
-            </button>
-          ))}
-        </div>
 
         <div className="stories-grid" id="storiesGrid">
           {filteredStories.map((s, i) => (

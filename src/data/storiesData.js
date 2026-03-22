@@ -6,8 +6,6 @@ export const STORIES_LIST = [
   { id: '23', type: 'text-only', name: 'Pandi',                  role: 'Auto, Coimbatore',          quote: '"நீங்கள் என்றென்றும் நீண்ட ஆயுள் காலத்தோடு சீரும் சிறப்போடும் வாழ வேண்டும்."' },
   { id: '24', type: 'text-only', name: 'விஜய் குமார்',           role: 'விஜய் ஆட்டோ கேரேஜ்',      quote: '"நீங்கள் எங்கள் குடும்ப மருத்துவர் மட்டுமல்ல, நாங்கள் உண்மையிலேயே மதிக்கும் ஒருவர்."' },
   { id: '25', type: 'text-only', name: 'Dr. P. S. பர்வதராஜன்',  role: 'Doctor, RS Puram',          quote: '"பெயருக்கு ஏற்ற குணமா? குணத்திற்கு ஏற்ற பெயரா?"' },
-  { id: '5',  type: 'audio',     name: 'Ravi',                   role: 'Patient, Tirupur',          quote: '' },
-  { id: '6',  type: 'audio',     name: 'Uma',                    role: 'Patient, Coimbatore',       quote: '' },
 ];
 
 export const FAMILY_LIST = [];
@@ -83,8 +81,6 @@ export const STORY_DETAIL = {
       '— அன்புடன், டாக்டர் பி. எஸ். பர்வதராஜன், RS Puram',
     ],
   },
-  '5':  { type: 'audio', name: 'Ravi', role: 'Patient, Tirupur',    audio: 'assets/images/stories/Ravi - patient, Tirupur.opus',   transcript: '' },
-  '6':  { type: 'audio', name: 'Uma',  role: 'Patient, Coimbatore', audio: 'assets/images/stories/Uma - patient, Coimbatore.opus', transcript: '' },
 };
 
 export const PALETTES = [
