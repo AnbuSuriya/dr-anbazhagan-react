@@ -6,9 +6,9 @@
     {
       "id": 1,
       "year": 1956,
-      "era": "1956 – A Beginning in Kaveripattinam",
+      "era": "1956 - A Beginning in Kaveripattinam",
       "title": "The Beginning",
-      "body": "Born on 17 March 1956 in Kaveripattinam to N. B. Venkatesan, with family roots connected to Naganur and Bettaiyur Naidu.",
+      "body": "Born on 17 March 1956 in Kaveripattinam, Dr. Anbazhagan grew up in a family with roots in Naganur and Bettaiyur Naidu. His father N. B. Venkatesan raised him with values of discipline and sincerity - the foundation of the man and doctor he would become.",
       "details": [
         "Born: 17 March 1956",
         "Birthplace: Kaveripattinam",
@@ -22,52 +22,50 @@
     {
       "id": 2,
       "year": 1961,
-      "era": "1961 – Early Years & School Life",
+      "era": "1961 - Early Years & School Life",
       "title": "School Years",
-      "body": "He began his education at Bharathi Kalvi Nilayam (1961–1966) and continued at Government High School, Kaveripattinam (1967–1972). He actively participated in NCC and drawing competitions, served as School Pupil Leader, and earned recognition by winning the Gulabjaan Cup and receiving a ₹100 award from K. Govindaraju Naidu for securing first mark in SSLC.",
+      "body": "He studied at Bharathi Kalvi Nilayam (1961-1966) and Government High School, Kaveripattinam (1967-1972). Serving as School Pupil Leader, he competed in NCC and drawing, won the Gulabjaan Cup, and secured first rank in SSLC - earning a cash award of Rs. 100 from K. Govindaraju Naidu.",
       "details": [
-        "Bharathi Kalvi Nilayam: 1961–1966",
-        "Government High School, Kaveripattinam: 1967–1972",
+        "Bharathi Kalvi Nilayam: 1961-1966",
+        "Government High School, Kaveripattinam: 1967-1972",
         "Activities: NCC, drawing competitions",
         "Role: School Pupil Leader",
         "Won: Gulabjaan Cup",
-        "Awarded ₹100 by K. Govindaraju Naidu for first mark in SSLC"
+        "Awarded Rs. 100 by K. Govindaraju Naidu for first mark in SSLC"
       ],
       "img": [
         { "src": "assets/images/timeline/1961_1.jpg", "position": "bottom center" },
         { "src": "assets/images/timeline/1961_2.jpg", "position": "50% 0%" },
-        { "src": "assets/images/timeline/1961_3.jpg", "position": "top center" },
-        { "src": "assets/images/timeline/1961_4.jpg", "position": "top center" }
+        { "src": "assets/images/timeline/1961_3.jpg", "position": "top center" }
       ]
     },
     {
       "id": 3,
       "year": 1972,
-      "era": "1972 – The Path Into Medicine",
+      "era": "1972 - The Path Into Medicine",
       "title": "Into Medicine",
-      "body": "After completing SSLC, he pursued PUC in Biology at Chikkaiah Naicker College, Erode (1972–1973). He then joined Coimbatore Medical College in September 1973 and completed his MBBS in July 1980, beginning his journey in medicine.",
+      "body": "After his SSLC, he pursued PUC in Biology at Chikkaiah Naicker College, Erode (1972-1973), then joined Coimbatore Medical College in September 1973. He completed his MBBS in July 1980, marking the beginning of a lifelong commitment to medicine, people, and public health.",
       "details": [
-        "PUC in Biology: Chikkaiah Naicker College, Erode (1972–1973)",
+        "PUC in Biology: Chikkaiah Naicker College, Erode (1972-1973)",
         "Joined Coimbatore Medical College: September 1973",
         "Completed MBBS: July 1980"
       ],
       "img": [
-        "assets/images/timeline/1971_1.jpg",
         "assets/images/timeline/1971_2.jpg"
       ]
     },
     {
       "id": 4,
       "year": 1981,
-      "era": "1981 – Early Medical Practice",
+      "era": "1981 - Early Medical Practice",
       "title": "The Doctor's Door Opens",
-      "body": "He began his career at Vaasavi Hospital in July 1981 as a duty doctor, working until March 1983 with a salary of ₹800 per month and handling 24-hour duty. He continued his clinical experience at Ellen Hospital from 1984 to October 1988.",
+      "body": "He began his career at Vaasavi Hospital in July 1981 as a duty doctor, earning Rs. 800 per month and managing 24-hour shifts until March 1983. He then deepened his clinical experience at Ellen Hospital from 1984 to October 1988, steadily building his expertise and reputation.",
       "details": [
-        "Vaasavi Hospital: July 1981 – March 1983",
+        "Vaasavi Hospital: July 1981 - March 1983",
         "Role: Duty Doctor",
-        "Salary: ₹800 per month",
+        "Salary: Rs. 800 per month",
         "24-hour duty shifts",
-        "Ellen Hospital: 1984 – October 1988"
+        "Ellen Hospital: 1984 - October 1988"
       ],
       "img": [
         "assets/images/timeline/1981_1.jpeg"
@@ -76,9 +74,9 @@
     {
       "id": 5,
       "year": 1986,
-      "era": "1986 – Family & Foundation Years",
+      "era": "1986 - Family & Foundation Years",
       "title": "Family & Foundation",
-      "body": "He got married on 09 July 1986. His first daughter was born on 15 October 1987. On 10 November 1988, he established Sindhu Clinic (Ganga Complex, Rajanaidu Layout). His second daughter was born on 01 October 1992.",
+      "body": "He married on 09 July 1986, and his first daughter was born on 15 October 1987. On 10 November 1988, he established Sindhu Clinic at Ganga Complex, Rajanaidu Layout. His second daughter joined the family on 01 October 1992, completing a home built with love and purpose.",
       "details": [
         "Married: 09 July 1986",
         "First daughter born: 15 October 1987",
@@ -96,9 +94,9 @@
     {
       "id": 6,
       "year": 1989,
-      "era": "1989 – Government Service & Career Growth",
+      "era": "1989 - Government Service & Career Growth",
       "title": "Government Service",
-      "body": "He joined government service on 25 February 1989 as an Assistant Surgeon. Over the years, he progressed to Senior Assistant Surgeon in 1997, Civil Surgeon in 2005, and Chief Civil Surgeon in 2009.",
+      "body": "On 25 February 1989, he entered government service as an Assistant Surgeon, dedicating himself to public healthcare across Coimbatore. He rose steadily through the ranks - Senior Assistant Surgeon (1997), Civil Surgeon (2005), and Chief Civil Surgeon (2009) - serving with quiet dedication at every step.",
       "details": [
         "Joined government service: 25 February 1989",
         "Position: Assistant Surgeon",
@@ -113,9 +111,9 @@
     {
       "id": 7,
       "year": 1992,
-      "era": "1992 – Building Stability",
+      "era": "1992 - Building Stability",
       "title": "Roots & Milestones",
-      "body": "He established his first house at Lawley Road in 1992, built the home he lives in in 1996, and purchased his first car in 1999.",
+      "body": "In 1992, he established his first home at Lawley Road, a milestone of stability after years of service and sacrifice. He built the home he continues to live in by 1996 and purchased his first car in 1999 - each step a quiet testament to a life built with patience and purpose.",
       "details": [
         "First house at Lawley Road: 1992",
         "Built current home: 1996",
@@ -129,9 +127,9 @@
     {
       "id": 8,
       "year": 2021,
-      "era": "2021 – Life, Loss & Legacy",
+      "era": "2021 - Life, Loss & Legacy",
       "title": "A Life Remembered",
-      "body": "His wife passed away on 12 December 2021. Today, his journey continues alongside his family, with his grandchildren becoming part of the life he has built over the years.",
+      "body": "On 12 December 2021, his beloved wife passed away, leaving a quiet space in a life they had built together over 35 years. His journey continues with grace and strength, surrounded by his daughters and grandchildren who carry forward the warmth and love she brought to every corner of their home.",
       "details": [
         "Wife's passing: 12 December 2021"
       ],
@@ -144,9 +142,9 @@
     {
       "id": 9,
       "year": 2026,
-      "era": "2026 – 70 & Timeless",
+      "era": "2026 - 70 & Timeless",
       "title": "70 & Timeless",
-      "body": "Today we celebrate not just 70 years of life — but a legacy of love, medicine, and meaning that will echo through generations yet to come. His grandchildren carry forward the warmth of a life beautifully lived.",
+      "body": "At 70, he still sees patients daily, prescribes only what is needed, and treats every person with the same unhurried care he always has. Today we celebrate not just 70 years of life - but a legacy of love, medicine, and meaning that will echo through generations yet to come.",
       "details": [
         "Celebrating 70 years",
         "Family continues to grow"

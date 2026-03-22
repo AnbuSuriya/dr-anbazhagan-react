@@ -43,7 +43,7 @@
   position: relative;
 }
 
-/* ── Skeleton pulse — opacity only (GPU composite, no Paint) ── */
+/* ── Skeleton pulse - opacity only (GPU composite, no Paint) ── */
 .gp-item::after {
   content: '';
   position: absolute;

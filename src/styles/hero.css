@@ -80,7 +80,7 @@
 }
 
 /* ── 40+ Badge ── */
-/* Option C — entrance pop (one-time on load) */
+/* Option C - entrance pop (one-time on load) */
 .hero-badge {
   display: inline-flex;
   align-items: center;
@@ -98,7 +98,7 @@
   100% { transform: scale(1);   opacity: 1; }
 }
 
-/* Option E — glow ring radiates from circle every 4s */
+/* Option E - glow ring radiates from circle every 4s */
 .badge-count {
   display: flex;
   align-items: center;
@@ -150,7 +150,7 @@
 }
 
 .hero-image img {
-  /* 80% of viewport height minus navbar (~72px) — aspect ratio preserved */
+  /* 80% of viewport height minus navbar (~72px) - aspect ratio preserved */
   height: calc(80vh - 72px);
   width: auto;
   max-width: clamp(340px, 44vw, 660px);

@@ -114,7 +114,7 @@ export default function Footer() {
         files,
       };
 
-      // Send to Google Apps Script — no-cors avoids preflight issues
+      // Send to Google Apps Script - no-cors avoids preflight issues
       await fetch(GAS_URL, {
         method:  'POST',
         mode:    'no-cors',
@@ -123,7 +123,7 @@ export default function Footer() {
       });
 
       // With no-cors the response is opaque; assume success after send
-      setSubmitMsg('Thank you — your message has been received!');
+      setSubmitMsg('Thank you - your message has been received!');
       setSubmitOk(true);
     } catch {
       setSubmitMsg('Could not send. Check your connection and try again.');

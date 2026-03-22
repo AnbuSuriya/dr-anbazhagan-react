@@ -15,7 +15,7 @@ function imgRetry(img, onFail) {
   }
 }
 
-// Deterministic skeleton heights — gives masonry the right feel before images load
+// Deterministic skeleton heights - gives masonry the right feel before images load
 const HEIGHTS = [180, 240, 160, 220, 200, 260, 140, 190, 230, 170];
 function skeletonH(i) { return HEIGHTS[i % HEIGHTS.length]; }
 
@@ -25,7 +25,7 @@ export default function GalleryPageGrid() {
   const sentinelRef = useRef(null);
   const gridRef     = useRef(null);
 
-  // Infinite scroll — load next batch when sentinel enters viewport
+  // Infinite scroll - load next batch when sentinel enters viewport
   useEffect(() => {
     if (rendered >= TOTAL) return;
     const io = new IntersectionObserver(

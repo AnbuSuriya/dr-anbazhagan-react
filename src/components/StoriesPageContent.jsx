@@ -85,7 +85,7 @@ export default function StoriesPageContent() {
               src="https://drive.google.com/file/d/1S7HVtwMyNsZ-5Sg_LatjBd6IIvGC9390/preview"
               allow="autoplay"
               allowFullScreen
-              title="Dr. K. V. Anbazhagan — Birthday Wishes Film"
+              title="Dr. K. V. Anbazhagan - Birthday Wishes Film"
             />
           </div>
         </div>

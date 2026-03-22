@@ -3,9 +3,9 @@ import { Link } from 'react-router-dom';
 import StoryModal from './StoryModal';
 
 const HOME_STORIES = [
-  { id: '1', type: 'text-only', quote: '"உங்களை போல டாக்டர் கிடைப்பது எங்களுக்கு சந்தோஷமான வாழ்க்கை."', name: 'David', role: 'Patient' },
-  { id: '2', type: 'text-only', quote: '"We pray God to bless you with good health, happiness, and a long peaceful life."', name: 'Radhakrishnan', role: 'ISRO' },
-  { id: '3', type: 'text-only', quote: '"நான் நேரில் பார்த்த கடவுளுக்கு பிறந்தநாள் வாழ்த்துக்கள்."', name: 'செந்தில் குமார் கணபதி', role: 'Patient' },
+  { id: '21', type: 'text-only', quote: '"A doctor with patience with the patients."', name: 'Dhamu & Family', role: 'Patient, Vadavalli' },
+  { id: '24', type: 'text-only', quote: '"நீங்கள் எங்கள் குடும்ப மருத்துவர் மட்டுமல்ல, நாங்கள் உண்மையிலேயே மதிக்கும் ஒருவர்."', name: 'விஜய் குமார்', role: 'விஜய் ஆட்டோ கேரேஜ்' },
+  { id: '25', type: 'text-only', quote: '"பெயருக்கு ஏற்ற குணமா? குணத்திற்கு ஏற்ற பெயரா?"', name: 'Dr. P. S. பர்வதராஜன்', role: 'Doctor, RS Puram' },
 ];
 
 export default function StoriesSection() {

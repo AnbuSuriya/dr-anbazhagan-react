@@ -1,5 +1,6 @@
 export const STORIES_LIST = [
   { id: '1',  type: 'text-only', name: 'David',                  role: 'Patient',                   quote: '"உங்களை போல டாக்டர் கிடைப்பது எங்களுக்கு சந்தோஷமான வாழ்க்கை."' },
+  { id: '2',  type: 'text-only', name: 'Radhakrishnan',          role: 'ISRO',                      quote: '"We pray God to bless you with good health, happiness, and a long peaceful life."' },
   { id: '3',  type: 'text-only', name: 'செந்தில் குமார் கணபதி', role: 'Patient',                   quote: '"நான் நேரில் பார்த்த கடவுளுக்கு பிறந்தநாள் வாழ்த்துக்கள்."' },
   { id: '21', type: 'text-only', name: 'Dhamu & Family',         role: 'Patient, Vadavalli',        quote: '"A doctor with patience with the patients."' },
   { id: '22', type: 'text-only', name: 'P. முருகேசன்',          role: 'Flywin Pharmaceuticals',    quote: '"எழுபதாவது பிறந்த நாள் வாழ்த்துக்களை மனமார தெரிவித்துக் கொள்கிறேன்."' },
@@ -18,6 +19,14 @@ export const STORY_DETAIL = {
       'உங்களை போல டாக்டர் கிடைப்பது எங்களுக்கு சந்தோஷமான வாழ்க்கை.',
       'நீங்கள் 100 வருடம் வரை வாழ வேண்டும் என்று இறைவனை வேண்டுகிறேன்.',
       'God Bless you Sir. Happy Birthday Sir.',
+    ],
+  },
+  '2': {
+    type: 'text-only', name: 'Radhakrishnan', role: 'ISRO',
+    paragraphs: [
+      'We pray God to bless you with good health, happiness, and a long peaceful life.',
+      'Happy Birthday, Doctor.',
+      '- Radhakrishnan, ISRO',
     ],
   },
   '3': {
@@ -39,14 +48,14 @@ export const STORY_DETAIL = {
       'My grandson - Eyal Dharagesh - 4th generation.',
       'Seeking many more fruitful years to extend the generations.',
       'We wish you a very happy Birthday to you dear Doctor. On this day our family prays the God, the almighty to have good health and happiness throughout your life time. 🎉🎊✨',
-      '— With kind and warm regards, Dhamu and Family, Vadavalli, Coimbatore.',
+      '- With kind and warm regards, Dhamu and Family, Vadavalli, Coimbatore.',
     ],
   },
   '22': {
     type: 'text-only', name: 'P. முருகேசன்', role: 'Flywin Pharmaceuticals',
     paragraphs: [
       'இன்று பிறந்தநாள் காணும் எங்கள் மருத்துவர் இந்த மருத்துவ உலகில் தன்னை நாடிவரும் நோயாளிகளுக்கு தனது அன்பான வார்த்தைகளால் அவர்களது வாழ்க்கை முறையை கேட்டறிந்து அதற்கு முறையாக பதில் அளித்து அவர்களது நோய்க்கு தகுந்த மருந்து மாத்திரைகளை மட்டும் எழுதிக் கொடுத்து அவர்களது நோயை குணப்படுத்தி அவர்களது வாழ்க்கையில் ஒளி விளக்கேற்றும் மருத்துவர் அவர்களுக்கு எழுபதாவது பிறந்த நாள் வாழ்த்துக்களை மனமார தெரிவித்துக் கொள்கிறேன்.',
-      '— P. முருகேசன், Flywin Pharmaceuticals',
+      '- P. முருகேசன், Flywin Pharmaceuticals',
     ],
   },
   '23': {
@@ -55,7 +64,7 @@ export const STORY_DETAIL = {
       'எங்களது அன்புக்குரிய அண்ணன் அவர்களுக்கு இனிய பிறந்தநாள் நல்வாழ்த்துக்கள்.',
       'நீங்கள் என்றென்றும் நீண்ட ஆயுள் காலத்தோடு சீரும் சிறப்போடும் வாழ வேண்டும் என்று முருகப்பெருமானை பிரார்த்திக்கிறேன்.',
       'எனது குடும்பம் சார்பாக உங்களுக்கு வாழ்த்து தெரிவிக்கிறேன்.',
-      '— Pandi, Auto',
+      '- Pandi, Auto',
     ],
   },
   '24': {
@@ -67,7 +76,7 @@ export const STORY_DETAIL = {
       'பல ஆண்டுகளாக, நீங்கள் எங்கள் குடும்ப வாழ்க்கையின் மிகவும் சிறப்பு வாய்ந்த பகுதியாக மாறிவிட்டீர்கள், மேலும் எங்களை மிகவும் அக்கறையுடனும் இரக்கத்துடனும் நடத்தும் ஒரு மருத்துவரைப் பெற்றதில் நாங்கள் பாக்கியவானாக உணர்கிறோம்.',
       'உங்கள் முடிவற்ற சேவை, உங்கள் அன்பான இதயம் மற்றும் உங்கள் நோயாளிகளுக்கு நீங்கள் எப்போதும் முதலிடம் கொடுக்கும் விதத்திற்கு நன்றி. கடவுள் உங்களுக்கு நல்ல ஆரோக்கியம், மகிழ்ச்சி மற்றும் இன்னும் பல ஆண்டுகள் வெற்றியை வழங்கட்டும்.',
       'மகிழ்ச்சி, அமைதி மற்றும் அற்புதமான தருணங்கள் நிறைந்த பிறந்தநாள் வாழ்த்துக்கள். 🎂🎉',
-      '— விஜய் குமார், விஜய் ஆட்டோ கேரேஜ்',
+      '- விஜய் குமார், விஜய் ஆட்டோ கேரேஜ்',
     ],
   },
   '25': {
@@ -78,7 +87,7 @@ export const STORY_DETAIL = {
       'யாது வளர வளர அவருடைய பிரம்மிக் குணமான அன்பும் உளருணி நீர் நிறைந்தாறே என்பது போல அன்பு ஊற்றாகவே இந்த 70-லும் சிறப்பாகப் பொலிகிறது.',
       'மேலும் மூன்று பத்தாண்டுகள், அதாவது நூறாண்டு இன்புற அன்புச் சுற்றம் சூழ, டாக்டர் திரு அன்பழகன் நலமுடன் வாழ்க! வளமுடன் வாழியவே!',
       'மார்ச் 17-அன்று 70-ஆம் பிறந்த நாள் காணும் அன்பழகன் அவர்களுக்கு உளம் கனிந்த வாழ்த்துக்கள்!',
-      '— அன்புடன், டாக்டர் பி. எஸ். பர்வதராஜன், RS Puram',
+      '- அன்புடன், டாக்டர் பி. எஸ். பர்வதராஜன், RS Puram',
     ],
   },
 };
