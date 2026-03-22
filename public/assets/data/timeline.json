@@ -36,6 +36,7 @@
       "img": [
         { "src": "assets/images/timeline/1961_1.jpg", "position": "bottom center" },
         { "src": "assets/images/timeline/1961_2.jpg", "position": "50% 0%" },
+        { "src": "assets/images/timeline/1961_3.jpg", "position": "top center" },
         { "src": "assets/images/timeline/1961_4.jpg", "position": "top center" }
       ]
     },
@@ -51,7 +52,8 @@
         "Completed MBBS: July 1980"
       ],
       "img": [
-        "assets/images/timeline/1971_1.jpg"
+        "assets/images/timeline/1971_1.jpg",
+        "assets/images/timeline/1971_2.jpg"
       ]
     },
     {
@@ -87,7 +89,8 @@
       "img": [
         { "src": "assets/images/timeline/1986_1.jpg", "position": "top center" },
         { "src": "assets/images/timeline/1986_2.jpg", "position": "top center" },
-        { "src": "assets/images/timeline/1986_3.jpg", "position": "top center" }
+        { "src": "assets/images/timeline/1986_3.jpg", "position": "top center" },
+        { "src": "assets/images/timeline/1986_4.jpg", "position": "top center" }
       ]
     },
     {
@@ -119,7 +122,8 @@
         "First car: 1999"
       ],
       "img": [
-        "assets/images/timeline/1992_1.jpg"
+        "assets/images/timeline/1992_1.jpg",
+        "assets/images/timeline/1992_1 (2).jpg"
       ]
     },
     {
