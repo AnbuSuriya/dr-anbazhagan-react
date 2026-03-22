@@ -33,15 +33,19 @@ export default function Nav() {
   function scrollTo(e, hash) {
     e.preventDefault();
     setMenuOpen(false);
-    if (isHome) {
+    function doScroll() {
       const el = document.querySelector(hash);
-      if (el) el.scrollIntoView({ behavior: 'smooth' });
+      if (!el) return;
+      const navEl = document.getElementById('nav');
+      const offset = navEl ? navEl.offsetHeight : 72;
+      const top = el.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({ top, behavior: 'smooth' });
+    }
+    if (isHome) {
+      doScroll();
     } else {
       navigate('/');
-      setTimeout(() => {
-        const el = document.querySelector(hash);
-        if (el) el.scrollIntoView({ behavior: 'smooth' });
-      }, 450);
+      setTimeout(doScroll, 450);
     }
   }
 

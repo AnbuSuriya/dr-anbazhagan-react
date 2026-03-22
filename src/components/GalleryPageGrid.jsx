@@ -113,7 +113,7 @@ export default function GalleryPageGrid() {
         {lightboxIdx !== null && (
           <img
             className="gp-lightbox-img"
-            src={`/assets/images/gallery/${ALL_IMAGES[lightboxIdx]}`}
+            src={`${import.meta.env.BASE_URL}assets/images/gallery/${ALL_IMAGES[lightboxIdx]}`}
             alt=""
             onClick={(e) => e.stopPropagation()}
           />

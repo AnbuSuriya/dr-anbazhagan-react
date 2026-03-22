@@ -223,8 +223,8 @@ export default function Footer() {
         <div className="footer-strip-inner">
           <div className="footer-strip-top">
             <nav className="footer-strip-nav" aria-label="Footer navigation">
-              <a href="#hero" onClick={(e) => { e.preventDefault(); document.querySelector('#hero')?.scrollIntoView({ behavior: 'smooth' }); }}>Home</a>
-              <a href="#timeline" onClick={(e) => { e.preventDefault(); document.querySelector('#timeline')?.scrollIntoView({ behavior: 'smooth' }); }}>Legacy</a>
+              <a href="#hero" onClick={(e) => { e.preventDefault(); const el = document.querySelector('#hero'); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 72, behavior: 'smooth' }); }}>Home</a>
+              <a href="#timeline" onClick={(e) => { e.preventDefault(); const el = document.querySelector('#timeline'); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 72, behavior: 'smooth' }); }}>Legacy</a>
               <Link to="/gallery">Gallery</Link>
               <Link to="/stories">Stories</Link>
               <a href="#footer" onClick={(e) => { e.preventDefault(); document.querySelector('#footer')?.scrollIntoView({ behavior: 'smooth' }); }}>Write to Us</a>
