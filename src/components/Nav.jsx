@@ -1,0 +1,87 @@
+import { useState, useEffect } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+
+function imgFail(img) {
+  img.style.display = 'none';
+}
+
+export default function Nav() {
+  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const location = useLocation();
+  const isHome = location.pathname === '/';
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 60);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? 'hidden' : '';
+    return () => { document.body.style.overflow = ''; };
+  }, [menuOpen]);
+
+  useEffect(() => {
+    const onKey = (e) => { if (e.key === 'Escape' && menuOpen) setMenuOpen(false); };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [menuOpen]);
+
+  function handleMobileLink(e, href) {
+    setMenuOpen(false);
+    if (href && href.startsWith('#')) {
+      e.preventDefault();
+      setTimeout(() => {
+        const el = document.querySelector(href);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }, 360);
+    }
+  }
+
+  return (
+    <>
+      <nav className={`nav${scrolled ? ' scrolled' : ''}`} id="nav" aria-label="Main navigation">
+        <div className="nav-inner">
+          <Link to="/" className="nav-logo">
+            <img className="nav-logo-sig" src="/assets/images/hero/logo-sig.png" alt="Dr. K. V. Anbazhagan" onError={(e) => imgFail(e.target)} />
+            <span className="nav-logo-text">Dr. K. V. Anbazhagan</span>
+          </Link>
+          <ul className="nav-links" role="list">
+            <li><Link to="/" aria-current={isHome ? 'page' : undefined}>Home</Link></li>
+            <li><a href={isHome ? '#timeline' : '/#timeline'}>Legacy</a></li>
+            <li><Link to="/gallery">Gallery</Link></li>
+            <li><Link to="/stories">Stories</Link></li>
+          </ul>
+          <a href="#footer" className="nav-cta">Write to Us</a>
+          <button
+            className="nav-hamburger"
+            id="navHamburger"
+            aria-label="Open menu"
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen(true)}
+          >
+            <img src="/assets/icons/Menu.svg" alt="" width="24" height="24" aria-hidden="true" onError={(e) => { e.target.style.opacity = '0'; }} />
+          </button>
+        </div>
+      </nav>
+
+      <div className={`nav-mobile-menu${menuOpen ? ' open' : ''}`} id="navMobileMenu" aria-hidden={!menuOpen}>
+        <div className="nav-mobile-header">
+          <img className="nav-logo-sig" src="/assets/images/hero/logo-sig.png" alt="Dr. K. V. Anbazhagan" onError={(e) => imgFail(e.target)} />
+          <button className="nav-mobile-close" id="navMobileClose" aria-label="Close menu" onClick={() => setMenuOpen(false)}>
+            <img src="/assets/icons/Close.svg" alt="" width="24" height="24" aria-hidden="true" onError={(e) => { e.target.style.opacity = '0'; }} />
+          </button>
+        </div>
+        <div className="nav-mobile-links">
+          <Link to="/" className="nav-mobile-link" aria-current={isHome ? 'page' : undefined} onClick={(e) => handleMobileLink(e, '/')}>Home</Link>
+          <a href={isHome ? '#timeline' : '/#timeline'} className="nav-mobile-link" onClick={(e) => handleMobileLink(e, '#timeline')}>Legacy</a>
+          <Link to="/gallery" className="nav-mobile-link" onClick={() => setMenuOpen(false)}>Gallery</Link>
+          <Link to="/stories" className="nav-mobile-link" onClick={() => setMenuOpen(false)}>Stories</Link>
+        </div>
+        <a href="#footer" className="nav-mobile-cta" onClick={(e) => handleMobileLink(e, '#footer')}>Write to Us</a>
+      </div>
+    </>
+  );
+}

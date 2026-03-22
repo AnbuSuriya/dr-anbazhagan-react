@@ -1,0 +1,98 @@
+/* ── Loading Screen ── */
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #F8F9FD;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 1;
+  transition: opacity 0.6s ease;
+}
+
+.loading-screen--hide {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ls-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  animation: lsFadeUp 0.6s ease both;
+}
+
+@keyframes lsFadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Ring spinner ── */
+.ls-ring-wrap {
+  position: relative;
+  width: 120px;
+  height: 120px;
+}
+
+.ls-ring {
+  width: 120px;
+  height: 120px;
+  transform: rotate(-90deg);
+}
+
+/* Arc draws itself then spins */
+.ls-arc {
+  animation: lsDraw 1.2s cubic-bezier(0.4, 0, 0.2, 1) 0.2s forwards,
+             lsSpin  1s  linear 1.4s infinite;
+  transform-origin: 60px 60px;
+}
+
+@keyframes lsDraw {
+  from { stroke-dashoffset: 314; }
+  to   { stroke-dashoffset: 0;   }
+}
+
+@keyframes lsSpin {
+  from { transform: rotate(0deg);   }
+  to   { transform: rotate(360deg); }
+}
+
+/* Logo centered inside ring */
+.ls-logo-wrap {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ls-logo {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  border-radius: 50%;
+}
+
+/* ── Text ── */
+.ls-name {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: clamp(16px, 2vw, 20px);
+  font-weight: 700;
+  color: #1a2236;
+  letter-spacing: -0.02em;
+  margin: 0;
+  animation: lsFadeUp 0.6s ease 0.3s both;
+}
+
+.ls-tagline {
+  font-family: 'Figtree', sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  color: #6F97EE;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin: 0;
+  animation: lsFadeUp 0.6s ease 0.5s both;
+}
