@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 
 function imgFail(img) {
   img.style.display = 'none';
@@ -9,6 +9,7 @@ export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
   const isHome = location.pathname === '/';
 
   useEffect(() => {
@@ -29,14 +30,18 @@ export default function Nav() {
     return () => document.removeEventListener('keydown', onKey);
   }, [menuOpen]);
 
-  function handleMobileLink(e, href) {
+  function scrollTo(e, hash) {
+    e.preventDefault();
     setMenuOpen(false);
-    if (href && href.startsWith('#')) {
-      e.preventDefault();
+    if (isHome) {
+      const el = document.querySelector(hash);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    } else {
+      navigate('/');
       setTimeout(() => {
-        const el = document.querySelector(href);
+        const el = document.querySelector(hash);
         if (el) el.scrollIntoView({ behavior: 'smooth' });
-      }, 360);
+      }, 450);
     }
   }
 
@@ -50,11 +55,11 @@ export default function Nav() {
           </Link>
           <ul className="nav-links" role="list">
             <li><Link to="/" aria-current={isHome ? 'page' : undefined}>Home</Link></li>
-            <li><a href={isHome ? '#timeline' : '/#timeline'}>Legacy</a></li>
+            <li><a href="#timeline" onClick={(e) => scrollTo(e, '#timeline')}>Legacy</a></li>
             <li><Link to="/gallery">Gallery</Link></li>
             <li><Link to="/stories">Stories</Link></li>
           </ul>
-          <a href="#footer" className="nav-cta">Write to Us</a>
+          <a href="#footer" className="nav-cta" onClick={(e) => scrollTo(e, '#footer')}>Write to Us</a>
           <button
             className="nav-hamburger"
             id="navHamburger"
@@ -75,12 +80,12 @@ export default function Nav() {
           </button>
         </div>
         <div className="nav-mobile-links">
-          <Link to="/" className="nav-mobile-link" aria-current={isHome ? 'page' : undefined} onClick={(e) => handleMobileLink(e, '/')}>Home</Link>
-          <a href={isHome ? '#timeline' : '/#timeline'} className="nav-mobile-link" onClick={(e) => handleMobileLink(e, '#timeline')}>Legacy</a>
+          <Link to="/" className="nav-mobile-link" aria-current={isHome ? 'page' : undefined} onClick={() => setMenuOpen(false)}>Home</Link>
+          <a href="#timeline" className="nav-mobile-link" onClick={(e) => scrollTo(e, '#timeline')}>Legacy</a>
           <Link to="/gallery" className="nav-mobile-link" onClick={() => setMenuOpen(false)}>Gallery</Link>
           <Link to="/stories" className="nav-mobile-link" onClick={() => setMenuOpen(false)}>Stories</Link>
         </div>
-        <a href="#footer" className="nav-mobile-cta" onClick={(e) => handleMobileLink(e, '#footer')}>Write to Us</a>
+        <a href="#footer" className="nav-mobile-cta" onClick={(e) => scrollTo(e, '#footer')}>Write to Us</a>
       </div>
     </>
   );

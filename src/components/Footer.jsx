@@ -223,11 +223,11 @@ export default function Footer() {
         <div className="footer-strip-inner">
           <div className="footer-strip-top">
             <nav className="footer-strip-nav" aria-label="Footer navigation">
-              <a href="#hero">Home</a>
-              <a href="#timeline">Legacy</a>
+              <a href="#hero" onClick={(e) => { e.preventDefault(); document.querySelector('#hero')?.scrollIntoView({ behavior: 'smooth' }); }}>Home</a>
+              <a href="#timeline" onClick={(e) => { e.preventDefault(); document.querySelector('#timeline')?.scrollIntoView({ behavior: 'smooth' }); }}>Legacy</a>
               <Link to="/gallery">Gallery</Link>
               <Link to="/stories">Stories</Link>
-              <a href="#footer">Write to Us</a>
+              <a href="#footer" onClick={(e) => { e.preventDefault(); document.querySelector('#footer')?.scrollIntoView({ behavior: 'smooth' }); }}>Write to Us</a>
             </nav>
             <span className="footer-made-love">Made with <span className="heart">&#10084;</span> by <strong>Aswin</strong> &amp; <strong>Anbu</strong></span>
           </div>
