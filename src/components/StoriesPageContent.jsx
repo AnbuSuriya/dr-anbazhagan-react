@@ -95,13 +95,14 @@ export default function StoriesPageContent() {
       {/* Birthday Film panel */}
       <div id="spPanelFamily" className={`sp-panel${activeTab !== 'family' ? ' sp-panel--hidden' : ''}`} role="tabpanel">
         <div className="birthday-film-wrap">
-          <div className="birthday-film-placeholder">
-            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="10" />
-              <polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none" />
-            </svg>
-            <p>Birthday Wishes Film — Coming Soon</p>
-            <span>A 31-minute compilation of heartfelt wishes from family, friends &amp; patrons</span>
+          <p className="birthday-film-label">A 31-minute compilation of heartfelt birthday wishes from family, friends &amp; patrons</p>
+          <div className="birthday-film-player">
+            <iframe
+              src="https://drive.google.com/file/d/1S7HVtwMyNsZ-5Sg_LatjBd6IIvGC9390/preview"
+              allow="autoplay"
+              allowFullScreen
+              title="Dr. K. V. Anbazhagan — Birthday Wishes Film"
+            />
           </div>
         </div>
       </div>

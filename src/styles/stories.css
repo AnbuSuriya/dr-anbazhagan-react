@@ -342,36 +342,33 @@
 }
 
 .birthday-film-wrap {
-  max-width: 800px;
+  max-width: 860px;
   margin: 0 auto;
-  padding: clamp(40px, 6vw, 80px) 0;
+  padding: clamp(32px, 5vw, 64px) 0;
 }
 
-.birthday-film-placeholder {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-  padding: clamp(48px, 8vw, 96px) 32px;
-  border: 2px dashed rgba(93, 127, 219, 0.3);
-  border-radius: var(--radius);
-  text-align: center;
-  color: var(--blue-vivid);
-}
-
-.birthday-film-placeholder p {
-  font-size: clamp(18px, 2vw, 22px);
-  font-family: var(--font-display);
-  font-weight: 600;
-  color: var(--text-dark);
-  margin: 0;
-}
-
-.birthday-film-placeholder span {
-  font-size: clamp(13px, 1.3vw, 15px);
+.birthday-film-label {
+  font-size: clamp(14px, 1.4vw, 16px);
   color: var(--text-mid);
-  max-width: 400px;
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.birthday-film-player {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%; /* 16:9 */
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.15);
+}
+
+.birthday-film-player iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
 }
 
 .sp-filter-bar {
