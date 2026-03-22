@@ -21,7 +21,7 @@ export default function Footer() {
   const timerRef = useRef(null);
 
   // ── Paste your Google Apps Script Web App URL here ──────────
-  const GAS_URL = 'PASTE_YOUR_GAS_WEB_APP_URL_HERE';
+  const GAS_URL = 'https://script.google.com/macros/s/AKfycbwQoeM66HrVSrI1LgDd7galm-Sy1g8JQ2-pzGnFY64rFpSnlEOuoloaazfoHN2zVjU0/exec';
   // ────────────────────────────────────────────────────────────
 
   const [formState, setFormState] = useState({ name: '', location: '', phone: '', email: '', known: '', message: '' });
