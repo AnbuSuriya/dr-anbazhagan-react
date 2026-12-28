@@ -233,11 +233,11 @@ export default function Footer() {
           </div>
           <div className="footer-divider"></div>
           <div className="footer-strip-bottom">
-            <span className="footer-copy">&#169; 2026 &middot; Dr. K. V. Anbazhagan</span>
+            <span className="footer-copy">&#169; {new Date().getFullYear()} &middot; Dr. K. V. Anbazhagan</span>
             <div className="footer-credit-de">
               <span>Powered by</span>
               <a href="https://dawnember.in/" target="_blank" rel="noopener" aria-label="DawnEmber">
-                <img src={`${BASE}assets/images/Footer/dawnember-icon.svg`} alt="DawnEmber" onError={(e) => { e.target.style.display = 'none'; }} />
+                <img src={`${BASE}assets/images/Dawnember/logo-name.svg`} alt="DawnEmber" onError={(e) => { e.target.style.display = 'none'; }} />
               </a>
             </div>
           </div>

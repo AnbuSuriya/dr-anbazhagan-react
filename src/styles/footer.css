@@ -348,9 +348,8 @@
 }
 
 .footer-credit-de img {
-  width: 48px;
+  width: 92px;
   height: auto;
-  opacity: 0.75;
   object-fit: contain;
 }
 
@@ -368,7 +367,7 @@
   }
 
   .footer-credit-de img {
-    width: 84px;
+    width: 96px;
   }
 
   .footer-credit-de {
@@ -397,7 +396,7 @@
   }
 
   .footer-credit-de img {
-    width: 74px;
+    width: 92px;
     height: auto;
   }
 
